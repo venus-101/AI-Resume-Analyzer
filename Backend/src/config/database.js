@@ -1,13 +1,14 @@
-const mongoose = require('mongoose') // connects express server and mongodb databse
 
-async function connectToDB(params) {
-   try{
-    await mongoose.connect(process.env.MONGO_URI);
-   console.log("Connected to DB");
-   }
-   catch(err){
-    console.log(err);
-   }
+const mongoose = require('mongoose');
+
+async function connectToDB() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("Connected to DB");
+    } catch (err) {
+        console.error("Database connection failed:", err);
+        throw err;
+    }
 }
 
 module.exports = connectToDB;
