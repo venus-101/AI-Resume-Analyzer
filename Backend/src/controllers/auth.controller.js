@@ -5,6 +5,13 @@ const jwt = require("jsonwebtoken");
 const JWT_SECRET = process.env.JWT_SECRET;
 const tokenBlacklistModel = require('../models/blacklist.model')
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 24 * 60 * 60 * 1000
+};
+
 /**
  *
  * @route POST /api/auth/register
@@ -51,7 +58,8 @@ async function registerUserController(req, res) {
   );
 
   // set this token to cookie
-  res.cookie("token", token);
+  // res.cookie("token", token);
+  res.cookie("token", token, cookieOptions);
 
   res.status(201).json({
     message: "User registered successfully",
@@ -101,7 +109,8 @@ async function loginUserController(req, res) {
   );
 
   // set token to cookie
-  res.cookie("token", token);
+  // res.cookie("token", token);
+  res.cookie("token", token, cookieOptions);
 
   res.status(200).json({
     message: "User logged in successfully",
@@ -126,7 +135,9 @@ async function logoutUserController(req, res){
     await tokenBlacklistModel.create({token})
   }
 
-  res.clearCookie("token")
+  // res.clearCookie("token")
+
+  res.clearCookie("token", cookieOptions);
 
   res.status(200).json({
     message  : "User logged out successfully"
