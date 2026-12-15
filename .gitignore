@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+Frontend/dist/
+Frontend/build/
+
+# Operating system files
+.DS_Store
+Thumbs.db
